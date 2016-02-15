@@ -31,3 +31,9 @@
         "gid": "g23423",
         "grading": <grading>
     }
+
+    grading = {
+        "score": 0.83,                    # score in [0, 1]
+        "feedback": {
+        }
+    }
