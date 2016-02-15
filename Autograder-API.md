@@ -19,7 +19,7 @@
     submission = {
         "sid": "si3242",                  # submission ID
         "date": "2015-09-21T22:35:58Z",   # datetime when the student submitted this answer
-        "submittedAnswer": {
+        "submittedAnswer": {              # answer submitted by student that needs to be graded
             "fileName": "printnumber.c",
             "fileData": "#include <stdio.h>\nvoid main() {\n    printf(\"The answer is 42.\\n\");\n}\n"
         }
