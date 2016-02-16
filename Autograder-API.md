@@ -19,7 +19,7 @@
     submission = {
         "sid": "si3242",                  # submission ID
         "date": "2015-09-21T22:35:58Z",   # datetime when the student submitted this answer
-        "submittedAnswer": {              # answer submitted by student that needs to be graded
+        "submittedAnswer": {              # answer submitted by student that needs to be graded (format determined by question server.js)
             "fileName": "printnumber.c",
             "fileData": "#include <stdio.h>\nvoid main() {\n    printf(\"The answer is 42.\\n\");\n}\n"
         }
@@ -34,6 +34,11 @@
 
     grading = {
         "score": 0.83,                    # score in [0, 1]
-        "feedback": {
+        "feedback": {                     # feedback shown to student, format determined by server answer.html
+            "compileErrors": "f.c: In function 'main':\nf.c:3:39: error: 'i' undeclared (first use in this function)\n",
+            "testCases": [
+                {number: 1, pass: true, result: "The answer is correct."},
+                {number: 2, pass: false, result: "File size too large."}
+            ]
         }
     }
