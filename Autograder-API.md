@@ -4,7 +4,9 @@ The PrairieLearn autograder API uses [RabbitMQ](https://www.rabbitmq.com) to int
 
 1. **Grading queue:** (e.g., `cs421_grading`) Set of jobs that are waiting to be graded. PL sends to this queue and autograders receive from it.
 
-2. **Results queue:** (e.g., `cs421_result`) 
+2. **Results queue:** (e.g., `cs421_result`) Results from graded jobs. Autograders send to this queue and PL reads from it.
+
+Grading jobs are identified by a unique `gid` (Grading ID), which is a string of the form "g6238".
 
 Autograders should be:
 
