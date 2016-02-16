@@ -1,3 +1,19 @@
+## Overview
+
+The PrairieLearn autograder API uses [RabbitMQ](https://www.rabbitmq.com) to interface between PL and autograders. Each course uses two queues:
+
+1. **Grading queue:** (e.g., `cs421_grading`) Set of jobs that are waiting to be graded. PL sends to this queue and autograders receive from it.
+
+2. **Results queue:** (e.g., `cs421_result`) 
+
+Autograders should be:
+
+* **Repeatable:** they can grade a given job more than once.
+* **Deterministic:** must alway return the same result if re-grading a given job.
+* **Acknowledging:** must ACK each grading job only after the grading result has been successfully sent to the results queue.
+
+Multiple autograders can run against a given grading queue for load balancing (RabbitMQ will round-robin by default).
+
 ## Message format on the grading queue:
 
     {
