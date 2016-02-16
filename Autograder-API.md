@@ -30,7 +30,7 @@ Each grading job has a submission type. At present there are two defined types:
         "submission": <submission>
     }
 
-    qInstance = {
+    <qInstance> = {
         "qiid": "qi50342",                // question-instance ID
         "date": "2015-09-21T21:02:24Z",   // datetime when the question was generated
         "uid": "mwest@illinois.edu",      // student that is doing the question
@@ -40,7 +40,7 @@ Each grading job has a submission type. At present there are two defined types:
         "trueAnswer": {"testCase1": 45, "testCase2": "Empty"}   // true answer (hidden from students)
     }
 
-    submission = {
+    <submission> = {
         "sid": "si3242",                  // submission ID
         "date": "2015-09-21T22:35:58Z",   // datetime when the student submitted this answer
         "type": "check",                  // "check" or "score", whether to just check format/compile or to determine a score
@@ -57,7 +57,7 @@ Each grading job has a submission type. At present there are two defined types:
         "grading": <grading>
     }
 
-    grading = {
+    <grading> = {
         "score": 0.83,                    // score in [0, 1], or null if submission.type is "check"
         "feedback": {                     // feedback shown to student, format determined by server answer.html
             "compileErrors": "f.c: In function 'main':\nf.c:3:39: error: 'i' undeclared (first use in this function)\n",
