@@ -11,7 +11,7 @@ Grading jobs are identified by a unique `gid` (Grading ID), which is a string of
 Autograders should be:
 
 * **Repeatable:** they can grade a given job more than once.
-* **Deterministic:** must alway return the same result if re-grading a given job.
+* **Deterministic:** must always return the same result if re-grading a given job.
 * **Acknowledging:** must ACK each grading job only after the grading result has been successfully sent to the results queue.
 
 Multiple autograders can run against a given grading queue for load balancing (RabbitMQ will round-robin by default).
