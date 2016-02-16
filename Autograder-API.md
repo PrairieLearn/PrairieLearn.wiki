@@ -2,9 +2,9 @@
 
 The PrairieLearn autograder API uses [RabbitMQ](https://www.rabbitmq.com) to interface between PL and autograders. Each course uses two queues:
 
-1. **Grading queue:** (e.g., `cs421_grading`) Set of jobs that are waiting to be graded. PL sends to this queue and autograders receive from it.
+* **Grading queue:** (e.g., `cs421_grading`) Set of jobs that are waiting to be graded. PL sends to this queue and autograders receive from it.
 
-2. **Results queue:** (e.g., `cs421_result`) Results from graded jobs. Autograders send to this queue and PL reads from it.
+* **Results queue:** (e.g., `cs421_result`) Results from graded jobs. Autograders send to this queue and PL reads from it.
 
 Grading jobs are identified by a unique `gid` (Grading ID), which is a string of the form "g6238".
 
@@ -15,6 +15,12 @@ Autograders should be:
 * **Acknowledging:** must ACK each grading job only after the grading result has been successfully sent to the results queue.
 
 Multiple autograders can run against a given grading queue for load balancing (RabbitMQ will round-robin by default).
+
+Each grading job has a submission type. At present there are two defined types:
+
+* **"check":** Perform preliminary checks on the submitted answer (e.g., syntax check, compile check, linting, basic test cases).
+
+* **"score":** Actually grade the submitted answer and generate a score for it.
 
 ## Message format on the grading queue:
 
