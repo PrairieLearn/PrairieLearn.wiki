@@ -22,6 +22,18 @@ Each grading job has a submission type. At present there are two defined types:
 
 * **"score":** Actually grade the submitted answer and generate a score for it.
 
+## Storing files as JSON objects
+
+A file being sent to or from a student is always encoded in a JSON object of the form:
+
+    {
+        "name": "printnumber.c",
+        "encoding": "utf8",       // either "utf8" or "base64"
+        "data": "#include <stdio.h>\nvoid main() {\n    printf(\"The answer is 42.\\n\");\n}\n"
+    }
+
+Depending on whether the `encoding` is `utf8` or `base64`, the `data` either gives the file contents as a plain string or as binary encoded as base-64, respectively.
+
 ## Message format on the grading queue:
 
     {
