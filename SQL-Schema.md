@@ -139,3 +139,23 @@
     score              REAL,
     feedback           JSONB,
     );
+
+    CREATE TABLE test_instance_scores (
+    test_instance_score_id     SERIAL PRIMARY KEY,
+    date                       TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    test_instance_id           INTEGER REFERENCES test_instance_questions(test_instance_question_id),
+    points                     INTEGER,
+    score_perc                 INTEGER,
+    max_points                 INTEGER,
+    max_score_perc             INTEGER,
+    );
+
+    CREATE TABLE test_instance_question_scores (
+    test_instance_question_score_id     SERIAL PRIMARY KEY,
+    date                                TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    test_instance_id                    INTEGER REFERENCES test_instances(test_instance_id),
+    test_instance_question_id           INTEGER REFERENCES test_instance_questions(test_instance_question_id),
+    submission_id                       INTEGER REFERENCES submissions(submission_id),
+    points                              INTEGER,
+    max_points                          INTEGER,
+    );
