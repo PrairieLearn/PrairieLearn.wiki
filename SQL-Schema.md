@@ -99,25 +99,19 @@
     points               REAL,
     max_points           REAL,
     points_list          REAL ARRAY,
-    question_id          INTEGER REFERENCES questions(question_id),
     question_id_list     INTEGER REFERENCES questions(question_id) ARRAY,
     );
 
-    CREATE TABLE test_instance_questions (
-    test_instance_question_id     SERIAL PRIMARY KEY,
-    test_instance_id              INTEGER REFERENCES test_instances(test_instance_id),
-    test_question_id              INTEGER REFERENCES test_questions(test_question_id),
-    number                        INTEGER,
-    );
-
     CREATE TABLE question_instances (
-    question_instance_id         SERIAL PRIMARY KEY,
-    date                         TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    test_instance_question_id    INTEGER REFERENCES test_instance_questions(test_instance_question_id),
-    variant_seed                 VARCHAR(20),
-    params                       JSONB,
-    trueAnswer                   JSONB,
-    options                      JSONB,
+    question_instance_id   SERIAL PRIMARY KEY,
+    date                   TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    test_instance_id       INTEGER REFERENCES test_instances(test_instance_id),
+    test_question_id       INTEGER REFERENCES test_questions(test_question_id),
+    question_id            INTEGER REFERENCES questions(question_id),
+    variant_seed           VARCHAR(20),
+    params                 JSONB,
+    trueAnswer             JSONB,
+    options                JSONB,
     );
 
     CREATE TYPE grading_mode AS ENUM ('check', 'score');
@@ -126,10 +120,10 @@
     submission_id            SERIAL PRIMARY KEY,
     date                     TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     question_instance_id     INTEGER REFERENCES question_instances(question_instance_id),
-    submittedAnswer          JSONB,
-    grading_mode             GRADING_MODE,
+    submittedAnswer          JSONB NOT NULL,
+    grading_mode             GRADING_MODE NOT NULL,
     overrideScore            REAL,
-    practice                 BOOLEAN,
+    practice                 BOOLEAN NOT NULL,
     );
 
     CREATE TABLE gradings (
@@ -140,22 +134,21 @@
     feedback           JSONB,
     );
 
-    CREATE TABLE test_instance_scores (
-    test_instance_score_id     SERIAL PRIMARY KEY,
-    date                       TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    test_instance_id           INTEGER REFERENCES test_instance_questions(test_instance_question_id),
-    points                     INTEGER,
-    score_perc                 INTEGER,
-    max_points                 INTEGER,
-    max_score_perc             INTEGER,
+    CREATE TABLE test_scores (
+    test_score_id        SERIAL PRIMARY KEY,
+    date                 TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    test_instance_id     INTEGER REFERENCES test_instances(test_instance_id),
+    points               INTEGER,
+    score_perc           INTEGER,
+    max_points           INTEGER,
+    max_score_perc       INTEGER,
     );
 
-    CREATE TABLE test_instance_question_scores (
-    test_instance_question_score_id     SERIAL PRIMARY KEY,
-    date                                TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    test_instance_id                    INTEGER REFERENCES test_instances(test_instance_id),
-    test_instance_question_id           INTEGER REFERENCES test_instance_questions(test_instance_question_id),
-    submission_id                       INTEGER REFERENCES submissions(submission_id),
-    points                              INTEGER,
-    max_points                          INTEGER,
+    CREATE TABLE question_scores (
+    question_score_id     SERIAL PRIMARY KEY,
+    date                  TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    grading_id            INTEGER REFERENCES gradings(grading_id),
+    test_score_id         INTEGER REFERENCES test_scores(test_score_id),
+    points                INTEGER,
+    max_points            INTEGER,
     );
