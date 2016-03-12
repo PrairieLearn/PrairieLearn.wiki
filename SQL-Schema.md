@@ -23,7 +23,7 @@
     name           VARCHAR(100),
     );
 
-    CREATE TYPE role AS ENUM ('student', 'TA', 'instructor');
+    CREATE TYPE role AS ENUM ('Student', 'TA', 'Instructor');
 
     CREATE TABLE enrollments (
     enrollment_id         SERIAL PRIMARY KEY,
