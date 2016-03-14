@@ -1,3 +1,5 @@
+![](http://i.imgur.com/GnuZmbU.png)
+
     CREATE TABLE courses (
     course_id       SERIAL PRIMARY KEY,
     short_name      VARCHAR(20),  # e.g., "TAM 212"
