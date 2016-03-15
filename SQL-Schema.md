@@ -68,6 +68,7 @@
     CREATE TABLE test_instances (
     test_instance_id       SERIAL PRIMARY KEY,
     date                   TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    number                 INTEGER,
     test_id                INTEGER REFERENCES tests(test_id),
     user_id                INTEGER REFERENCES users(user_id),
     );
