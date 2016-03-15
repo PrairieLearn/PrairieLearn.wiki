@@ -69,6 +69,14 @@
     test_instance_id       SERIAL PRIMARY KEY,
     date                   TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     test_id                INTEGER REFERENCES tests(test_id),
+    user_id                INTEGER REFERENCES users(user_id),
+    );
+
+    CREATE TABLE test_states (
+    test_state_id          SERIAL PRIMARY KEY,
+    date                   TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    test_instance_id       INTEGER REFERENCES test_instances(test_instance_id),
+    open                   BOOLEAN,
     );
 
     CREATE TABLE topics (
