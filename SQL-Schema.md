@@ -163,3 +163,10 @@
     points                INTEGER,
     max_points            INTEGER,
     );
+
+    CREATE TABLE question_views (
+    question_view_id      SERIAL PRIMARY KEY,
+    date                  TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    question_id           INTEGER REFERENCES questions(question_id),
+    auth_user_id          INTEGER REFERENCES users(user_id),
+    );
