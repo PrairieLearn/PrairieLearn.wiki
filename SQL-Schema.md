@@ -1,5 +1,7 @@
 ![](http://i.imgur.com/GnuZmbU.png)
 
+## Table descriptions dumped from DB
+
     Line style is unicode.
     Border style is 2.
     Output format is wrapped.
@@ -306,12 +308,7 @@
         TABLE "test_questions" CONSTRAINT "test_questions_zone_id_fkey" FOREIGN KEY (zone_id) REFERENCES zones(id) ON UPDATE CASCADE ON DELETE SET NULL
     
 
-    ###########################################################################################
-    ###########################################################################################
-    ###########################################################################################
-    ###########################################################################################
-    ###########################################################################################
-    ###########################################################################################
+## Old table specifications
 
     CREATE TABLE courses (
     course_id       SERIAL PRIMARY KEY,
