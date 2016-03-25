@@ -1,4 +1,4 @@
-![](http://i.imgur.com/GnuZmbU.png)
+![](http://i.imgur.com/zUuKt33.png)
 
 ## Table descriptions dumped from DB
 
