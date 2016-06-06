@@ -38,6 +38,7 @@ Depending on whether the `encoding` is `utf8` or `base64`, the `data` either giv
 
     {
         "gid": "g23423",                  // grading job ID
+        "gradingType": "check",           // "check" or "score", whether to just check format/compile or to determine a score
         "qInstance": {
             "qiid": "qi50342",                // question-instance ID
             "date": "2015-09-21T21:02:24Z",   // datetime when the question was generated
@@ -50,7 +51,6 @@ Depending on whether the `encoding` is `utf8` or `base64`, the `data` either giv
         "submission": {
             "sid": "si3242",                  // submission ID
             "date": "2015-09-21T22:35:58Z",   // datetime when the student submitted this answer
-            "gradingType": "check",           // "check" or "score", whether to just check format/compile or to determine a score
             "submittedAnswer": {              // answer submitted by student that needs to be graded (format determined by question server.js)
                 "answerFile": {
                     "name": "printnumber.c",
