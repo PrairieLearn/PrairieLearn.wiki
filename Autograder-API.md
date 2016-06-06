@@ -50,7 +50,7 @@ Depending on whether the `encoding` is `utf8` or `base64`, the `data` either giv
         "submission": {
             "sid": "si3242",                  // submission ID
             "date": "2015-09-21T22:35:58Z",   // datetime when the student submitted this answer
-            "type": "check",                  // "check" or "score", whether to just check format/compile or to determine a score
+            "gradingType": "check",           // "check" or "score", whether to just check format/compile or to determine a score
             "submittedAnswer": {              // answer submitted by student that needs to be graded (format determined by question server.js)
                 "answerFile": {
                     "name": "printnumber.c",
@@ -63,10 +63,10 @@ Depending on whether the `encoding` is `utf8` or `base64`, the `data` either giv
 ## Message format on the result queue:
 
     {
-        "gid": "g23423",                  // grading job ID
+        "gid": "g23423",          // grading job ID
         "grading": {
-            "score": 0.83,                    // score in [0, 1], or null if submission.type is "check"
-            "feedback": {                     // feedback shown to student, format determined by server answer.html
+            "score": 0.83,        // score in [0, 1], or null if submission.type is "check"
+            "feedback": {         // feedback shown to student, format determined by server answer.html
                 "compileErrors": "f.c: In function 'main':\nf.c:3:39: error: 'i' undeclared (first use in this function)\n",
                 "testCases": [
                     {number: 1, pass: true, result: "The answer is correct."},
